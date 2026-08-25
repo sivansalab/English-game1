@@ -34,6 +34,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;fl
 @keyframes waterFlow{to{filter:brightness(1.15);transform:rotate(7deg) translateY(3px)}}
 
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;background:#020617;border:1px solid #fde047;border-radius:16px;padding:13px 20px;font-weight:900;box-shadow:0 15px 40px #0008}
+.worldCompleteOverlay{position:fixed;inset:0;z-index:50;background:#020617cc;display:grid;place-items:center;padding:18px}.worldCompleteCard{width:min(520px,100%);background:linear-gradient(160deg,#312e81,#6d28d9,#075985);color:white;border:3px solid #fde68a;border-radius:30px;padding:28px;text-align:center;box-shadow:0 25px 80px #000a}.worldCompleteIcon{font-size:72px}.worldCompleteCard h2{font-size:clamp(30px,7vw,44px);margin:5px 0}.worldCompleteCard .nextWorld{font-size:20px;font-weight:900;color:#fef08a;margin:12px 0}.worldSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.worldSummary div{background:#ffffff18;border:1px solid #ffffff2b;border-radius:15px;padding:12px 7px}.worldSummary b{display:block;font-size:22px}.worldBonus{font-size:19px;font-weight:900;color:#fde68a;margin:12px 0}.mapReturn{width:100%;font-size:20px;padding:15px}
 @media(max-width:800px){.worlds{grid-template-columns:repeat(4,1fr);gap:65px 5px}.mapRoad{inset:55px 4% 60px}.worldOrb{width:66px;height:66px}.worldName{font-size:11px}}
 @media(max-width:520px){.worlds{grid-template-columns:repeat(3,1fr);gap:58px 3px}.mapRoad{display:none}.mapFrame{padding:18px 3px 22px}.worldOrb{width:60px;height:60px;font-size:27px}.world{min-height:88px}.worldName{font-size:10px}}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:span 2}.worlds{grid-template-columns:repeat(4,1fr);gap:38px 8px}.path{display:none}.shopgrid{grid-template-columns:repeat(2,1fr)}.progressCards{grid-template-columns:repeat(2,1fr)}}
@@ -66,11 +67,17 @@ const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 function App(){
  const [game,setGame]=useState(()=>{try{return {...DEFAULT,...JSON.parse(readSave())}}catch{return DEFAULT}});
  const [screen,setScreen]=useState("map"),[question,setQuestion]=useState(null),[feedback,setFeedback]=useState(null),[toast,setToast]=useState("");
+ const [worldComplete,setWorldComplete]=useState(null);
  const [sound,setSound]=useState(true),[music,setMusic]=useState(false),audio=useRef(null),timer=useRef(null),step=useRef(0);
  useEffect(()=>writeSave(JSON.stringify(game)),[game]);
  useEffect(()=>()=>timer.current&&clearInterval(timer.current),[]);
  useEffect(()=>{if(music)restartMusicTimer()},[game.stage,game.world]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(""),2200);return()=>clearTimeout(t)}},[toast]);
+ useEffect(()=>{
+   if(!worldComplete)return;
+   const t=setTimeout(()=>{setWorldComplete(null);setScreen("map");setQuestion(null);setFeedback(null)},2800);
+   return()=>clearTimeout(t);
+ },[worldComplete]);
  const accuracy=game.answered?Math.round(game.correct/game.answered*100):0;
  const [travelerWorld,setTravelerWorld]=useState(game.world);
  const [arrival,setArrival]=useState(false);
@@ -146,8 +153,12 @@ function toggleMusic(){
    }
    if(!pool.length) pool=WORDS.filter(w=>w.world<=game.world);
    const target=pool[Math.floor(Math.random()*pool.length)];
-   const distractors=shuffle(pool.filter(w=>w.en!==target.en)).slice(0,3);
-   const options=shuffle([target,...distractors]);
+   let distractors=shuffle(pool.filter(w=>w.en!==target.en)).slice(0,3);
+   if(distractors.length<3){
+     const fallback=shuffle(WORDS.filter(w=>w.en!==target.en&&!distractors.some(d=>d.en===w.en)));
+     distractors=[...distractors,...fallback.slice(0,3-distractors.length)];
+   }
+   const options=shuffle([target,...distractors]).slice(0,4);
    setQuestion({target,options,reverse:game.stage===4?Math.random()>.5:false});
    setFeedback(null);setScreen("quiz");
  }
@@ -176,7 +187,8 @@ function answer(o){
      const learned=ok&&!g.learned.includes(question.target.en)?[...g.learned,question.target.en]:g.learned;
      const difficult=!ok&&!g.difficult.includes(question.target.en)?[...g.difficult,question.target.en]:ok?g.difficult.filter(x=>x!==question.target.en):g.difficult;
      const xp=g.xp+(ok?10:2);
-     const newCoins=g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0)+streakReward;
+     const worldBonus=earnedBonus&&currentStage===5?25:0;
+     const newCoins=g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0)+streakReward+worldBonus;
      const stageStats={...g.stageStats,[key]:{answered,correct,passed,bonus:oldStats.bonus||earnedBonus,streak,maxStreak,stars,streakBonuses:reachedMilestone?[...oldStreakBonuses,reachedMilestone]:oldStreakBonuses}};
      let nextStage=g.stage;
      let nextWorld=g.world;
@@ -184,9 +196,24 @@ function answer(o){
      else if(passed&&currentStage===5){nextStage=1;nextWorld=Math.min(14,currentWorld+1);}
      return {...g,xp,coins:newCoins,answered:g.answered+1,correct:g.correct+(ok?1:0),learned,difficult,stageStats,stage:nextStage,world:nextWorld};
    });
-   if(earnedBonus)setToast(`🏆 כל הכבוד! השלב הושלם עם ${accuracy}% דיוק או רצף של ${streak}! ${"⭐".repeat(stars)} +5 מטבעות 🪙`);
+   if(earnedBonus&&currentStage===5){
+     const nextWorld=Math.min(14,currentWorld+1);
+     setWorldComplete({
+       world:currentWorld,
+       worldName:WORLDS[currentWorld-1]?.name||`עולם ${currentWorld}`,
+       nextWorld,
+       nextName:currentWorld<14?(WORLDS[nextWorld-1]?.name||`עולם ${nextWorld}`):null,
+       accuracy,
+       streak:maxStreak,
+       correct,
+       answered,
+       stars,
+       bonus:25
+     });
+     beep(784,.18);setTimeout(()=>beep(988,.18),180);setTimeout(()=>beep(1175,.35),360);
+   }else if(earnedBonus)setToast(`🏆 כל הכבוד! השלב הושלם עם ${accuracy}% דיוק או רצף של ${streak}! ${"⭐".repeat(stars)} +5 מטבעות 🪙`);
    else if(reachedMilestone)setToast(`🔥 רצף של ${reachedMilestone} תשובות נכונות! +${streakReward} מטבעות 🪙`);
-   else if(passed)setToast(currentStage===5?`🌟 עולם ${currentWorld} הושלם! נפתח העולם הבא!`:`🎉 כל הכבוד! השלב ${currentStage} הושלם!`);
+   else if(passed)setToast(`🎉 כל הכבוד! השלב ${currentStage} הושלם!`);
  }
 function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:item.id}));setToast(`${item.name} נבחר!`);return}if(game.coins<item.cost){setToast("אין עדיין מספיק מטבעות 🪙");return}setGame(g=>({...g,coins:g.coins-item.cost,owned:[...g.owned,item.id],equipped:item.id}));beep(780,.3);setToast(`קנית ${item.name}! 🎁`)}
  function redeem(){if(game.coins<200){setToast("צריך 200 מטבעות לשובר");return}setGame(g=>({...g,coins:g.coins-200,vouchers:g.vouchers+1}));setToast("נוצר שובר חדש! 🎟️")}
@@ -194,6 +221,19 @@ function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:i
  const Nav=()=> <div className="actions"><button className="btn yellow" onClick={newQuestion}>🚶 המשך במסע</button><button className="btn pink" onClick={()=>setScreen("shop")}>🎁 חנות המתנות</button><button className="btn outline" onClick={()=>setScreen("stats")}>📊 ההתקדמות שלי</button></div>;
  return <div className="wrap">
   {toast&&<div className="toast">{toast}</div>}
+  {worldComplete&&<div className="worldCompleteOverlay"><div className="worldCompleteCard">
+    <div className="worldCompleteIcon">🏆</div>
+    <h2>כל הכבוד!</h2>
+    <div>השלמת את <b>{worldComplete.worldName}</b></div>
+    <div style={{fontSize:30,marginTop:8}}>{"⭐".repeat(worldComplete.stars||1)}</div>
+    <div className="worldSummary">
+      <div><b>{worldComplete.accuracy}%</b><span>דיוק</span></div>
+      <div><b>{worldComplete.streak}</b><span>רצף שיא</span></div>
+      <div><b>{worldComplete.correct}/{worldComplete.answered}</b><span>תשובות נכונות</span></div>
+    </div>
+    <div className="worldBonus">🪙 קיבלת 25 מטבעות בונוס!</div>
+    {worldComplete.nextName?<div className="nextWorld">🔓 נפתח עולם חדש: {worldComplete.nextName}</div>:<div className="nextWorld">🌟 השלמת את כל העולמות!</div>}
+  </div></div>}
   <header><div><h1>Lexis Quest Worlds</h1><p>מסע הרפתקאות באנגלית 🌟</p></div><div style={{display:"flex",gap:8}}><button className="btn" onClick={toggleMusic}>{music?"🎵 מוזיקה פועלת":"🎵 הפעל מוזיקה"}</button><button className="btn" onClick={()=>setSound(!sound)}>{sound?"🔊":"🔇"}</button></div></header>
   <div className="stats">
    <div className="stat"><span className="icon">🗺️</span><div><div className="small">עולם</div><div className="big">{game.world}/14</div></div></div>
