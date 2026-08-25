@@ -1,11 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-
- <head>
-manifest.json
-<meta name="theme-color" content="#5b21b6">
+<head>
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lexis Quest Worlds - Stable Map</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -55,7 +51,7 @@ const STAGES=[
 {name:"תרגול",desc:"תרגול חוזר עם מסיחים קשים יותר",emoji:"🎯"},
 {name:"חיזוק",desc:"דגש על מילים שטעית בהן",emoji:"💪"},
 {name:"אתגר",desc:"שאלות עברית ↔ אנגלית",emoji:"⚡"},
-{name:"מבחן",desc:"מבחן סיום עולם — 90% ומעלה",emoji:"🏆"}
+{name:"מבחן",desc:"מבחן סיום עולם — 80% דיוק או 15 נכונות ברצף",emoji:"🏆"}
 ];
 const SHOP=[
 ["hat","כובע קוסם","🎩",10,"skin"],["crown","כתר האלופים","👑",35,"skin"],["dragon","דרקון מחמד","🐉",50,"pet"],["unicorn","חד קרן","🦄",75,"pet"],["fox","שועל קסום","🦊",30,"pet"],["wings","כנפי אור","🪽",60,"skin"],
@@ -81,7 +77,7 @@ function App(){
  useEffect(()=>{if(game.world!==travelerWorld){setArrival(true);const t=setTimeout(()=>{setTravelerWorld(game.world);setArrival(false)},900);return()=>clearTimeout(t)}},[game.world,travelerWorld]);
  const progress=Math.min(100,(game.xp%500)/5);
  const equipped=SHOP.find(x=>x.id===game.equipped);
- const currentStageKey=game.world+"-"+game.stage; const currentStageStats=game.stageStats?.[currentStageKey]||{answered:0,correct:0,passed:false}; const currentStageAccuracy=currentStageStats.answered?Math.round(currentStageStats.correct/currentStageStats.answered*100):0;
+ const currentStageKey=game.world+"-"+game.stage; const currentStageStats=game.stageStats?.[currentStageKey]||{answered:0,correct:0,passed:false,streak:0,maxStreak:0,streakBonuses:[]}; const currentStageAccuracy=currentStageStats.answered?Math.round(currentStageStats.correct/currentStageStats.answered*100):0;
  function ctx(){if(!audio.current)audio.current=new (window.AudioContext||window.webkitAudioContext)();if(audio.current.state==="suspended")audio.current.resume();return audio.current}
  function beep(freq,d=.15){if(!sound)return;const c=ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.09,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}
  function musicNote(){
@@ -162,25 +158,34 @@ function answer(o){
    beep(ok?660:180,.3);
    const currentWorld=game.world,currentStage=game.stage;
    const key=currentWorld+"-"+currentStage;
-   const oldStats=game.stageStats?.[key]||{answered:0,correct:0,passed:false,bonus:false};
+   const oldStats=game.stageStats?.[key]||{answered:0,correct:0,passed:false,bonus:false,streak:0,maxStreak:0,streakBonuses:[]};
    const answered=oldStats.answered+1,correct=oldStats.correct+(ok?1:0);
    const accuracy=Math.round(correct/answered*100);
-   const eligible=answered>=10 && accuracy>=90;
+   const streak=ok?(oldStats.streak||0)+1:0;
+   const maxStreak=Math.max(oldStats.maxStreak||0,streak);
+   const eligibleByAccuracy=answered>=15 && accuracy>=80;
+   const eligibleByStreak=streak>=15;
+   const eligible=eligibleByAccuracy||eligibleByStreak;
    const earnedBonus=eligible&&!oldStats.bonus;
    const passed=oldStats.passed||eligible;
+   const oldStreakBonuses=oldStats.streakBonuses||[];
+   const reachedMilestone=[5,10,15].find(n=>streak===n&&!oldStreakBonuses.includes(n));
+   const streakReward=reachedMilestone===15?5:reachedMilestone===10?3:reachedMilestone===5?1:0;
+   const stars=eligible?(accuracy===100?3:accuracy>=90?2:1):(oldStats.stars||0);
    setGame(g=>{
      const learned=ok&&!g.learned.includes(question.target.en)?[...g.learned,question.target.en]:g.learned;
      const difficult=!ok&&!g.difficult.includes(question.target.en)?[...g.difficult,question.target.en]:ok?g.difficult.filter(x=>x!==question.target.en):g.difficult;
      const xp=g.xp+(ok?10:2);
-     const newCoins=g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0);
-     const stageStats={...g.stageStats,[key]:{answered,correct,passed,bonus:oldStats.bonus||earnedBonus}};
+     const newCoins=g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0)+streakReward;
+     const stageStats={...g.stageStats,[key]:{answered,correct,passed,bonus:oldStats.bonus||earnedBonus,streak,maxStreak,stars,streakBonuses:reachedMilestone?[...oldStreakBonuses,reachedMilestone]:oldStreakBonuses}};
      let nextStage=g.stage;
      let nextWorld=g.world;
      if(passed&&currentStage<5) nextStage=currentStage+1;
      else if(passed&&currentStage===5){nextStage=1;nextWorld=Math.min(14,currentWorld+1);}
      return {...g,xp,coins:newCoins,answered:g.answered+1,correct:g.correct+(ok?1:0),learned,difficult,stageStats,stage:nextStage,world:nextWorld};
    });
-   if(earnedBonus)setToast(`🏆 כל הכבוד! 90%+ דיוק בשלב ${currentStage} בעולם ${currentWorld}! +5 מטבעות 🪙`);
+   if(earnedBonus)setToast(`🏆 כל הכבוד! השלב הושלם עם ${accuracy}% דיוק או רצף של ${streak}! ${"⭐".repeat(stars)} +5 מטבעות 🪙`);
+   else if(reachedMilestone)setToast(`🔥 רצף של ${reachedMilestone} תשובות נכונות! +${streakReward} מטבעות 🪙`);
    else if(passed)setToast(currentStage===5?`🌟 עולם ${currentWorld} הושלם! נפתח העולם הבא!`:`🎉 כל הכבוד! השלב ${currentStage} הושלם!`);
  }
 function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:item.id}));setToast(`${item.name} נבחר!`);return}if(game.coins<item.cost){setToast("אין עדיין מספיק מטבעות 🪙");return}setGame(g=>({...g,coins:g.coins-item.cost,owned:[...g.owned,item.id],equipped:item.id}));beep(780,.3);setToast(`קנית ${item.name}! 🎁`)}
@@ -198,7 +203,7 @@ function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:i
    <div className="stat"><span className="icon">🏆</span><div><div className="small">דיוק</div><div className="big">{accuracy}%</div></div></div>
   </div>
   {screen==="map"&&<section className="card"><div style={{display:"flex",justifyContent:"space-between"}}><div><h2 className="title">המפה הקסומה</h2><div className="sub">אוספים אבני ידע ומתקדמים אל שומר העולם</div></div><b>{Math.round(progress)}%</b></div><div className="bar"><div style={{width:progress+"%"}}/></div>
-   <div className="journeyBox"><div className="journeyTitle">🧭 הדרך אל שומר העולם</div><div className="gems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} <span className="bossMarker">🐉</span></div><div className="journeyTrack"><div style={{width:(((game.stage-1)*20)+Math.min(20,currentStageStats.answered*2))+"%"}}/></div><div className="journeyText">{game.stage===5?"התחנה האחרונה לפני פתיחת העולם הבא":`${5-game.stage} תחנות נשארו · ${currentStageStats.answered}/10 שאלות בתחנה הנוכחית · דיוק ${currentStageAccuracy}%`}</div></div>
+   <div className="journeyBox"><div className="journeyTitle">🧭 הדרך אל שומר העולם</div><div className="gems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} <span className="bossMarker">🐉</span></div><div className="journeyTrack"><div style={{width:(((game.stage-1)*20)+Math.min(20,currentStageStats.answered*2))+"%"}}/></div><div className="journeyText">{game.stage===5?"התחנה האחרונה לפני פתיחת העולם הבא":`${5-game.stage} תחנות נשארו · ${currentStageStats.answered}/15 שאלות בתחנה הנוכחית · דיוק ${currentStageAccuracy}% · רצף ${currentStageStats.streak||0}/15`}</div></div>
    <div className="mapFrame">
      <div className="natureLayer"><div className="castleReal">🏰</div><div className="mountainRange">🏔️⛰️🏔️⛰️🏔️⛰️🏔️</div><div className="riverReal"></div><div className="waterfall">💦</div><div className="bridgeReal">🌉</div><div className="forestPatch forestA">🌲🌳🌲🌲🌳<br/>🌳🌲🌳🌲</div><div className="forestPatch forestB">🌳🌲🌲🌳<br/>🌲🌳🌲</div><div className="desertPatch">🌵🏜️🐪</div><div className="icePatch">❄️🧊❄️</div></div>
      <div className="mapHint"><span className="mapStart">מחנה ההרפתקה</span> ← מתקדמים לאורך השביל ופותחים תחנות חדשות</div>
@@ -217,9 +222,9 @@ function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:i
        <span className="worldState">{current?"📍 אתה כאן":unlocked?"✓ פתוח":"🔒 נעול"}</span>
      </button>})}</div>
    </div><Nav/></section>}
-  {screen==="quiz"&&question&&<section className="quiz"><div className="quizProgress"><div className="quizProgressTop"><span>🧭 ההתקדמות בתחנה</span><span className="quizGems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} 🐉</span></div><div className="quizProgressTrack"><div style={{width:Math.min(100,currentStageStats.answered*10)+"%"}}/></div><div className={currentStageStats.answered>=10?"quizGoalDone":"quizRemaining"}>{currentStageStats.answered<10?<>עוד <strong>{10-currentStageStats.answered}</strong> שאלות עד בדיקת השלמת התחנה · דיוק נוכחי: {currentStageAccuracy}%</>:<>✓ הושלם מינימום השאלות · דיוק נוכחי: {currentStageAccuracy}% · צריך 90% כדי להתקדם</>}</div></div><div className="label">{question.reverse?"בחרו את המילה באנגלית":"בחרו את התרגום הנכון"}</div><h2>{question.reverse?question.target.he:question.target.en}</h2><div className="answers">{question.options.map(o=>{const chosen=feedback===o.en,correct=feedback&&o.en===question.target.en;return <button className={"answer "+(correct?"correct ":(chosen?"wrong ":""))} disabled={!!feedback} onClick={()=>answer(o)} key={o.en}>{question.reverse?o.en:o.he}</button>})}</div>{feedback&&<div className={"feedback "+(feedback==="correct"?"good":"bad")}>{feedback==="correct"?"מצוין! +10 נקודות 🎉":`התשובה הנכונה: ${question.target.he}`}</div>}<div className="actions" style={{marginTop:18}}><button className="btn outline" onClick={()=>setScreen("map")}>🗺️ למפה</button>{feedback&&<button className="btn violet" onClick={newQuestion}>השאלה הבאה ➜</button>}</div></section>}
+  {screen==="quiz"&&question&&<section className="quiz"><div className="quizProgress"><div className="quizProgressTop"><span>🧭 ההתקדמות בתחנה</span><span className="quizGems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} 🐉</span></div><div className="quizProgressTrack"><div style={{width:Math.min(100,currentStageStats.answered/15*100)+"%"}}/></div><div className={currentStageStats.answered>=15?"quizGoalDone":"quizRemaining"}>{currentStageStats.answered<15?<>עוד <strong>{15-currentStageStats.answered}</strong> שאלות עד בדיקת הדיוק · דיוק: {currentStageAccuracy}% · רצף: {currentStageStats.streak||0}/15</>:<>✓ הושלם מינימום השאלות · דיוק: {currentStageAccuracy}% · צריך 80% או רצף של 15 כדי להתקדם</>}</div></div><div className="label">{question.reverse?"בחרו את המילה באנגלית":"בחרו את התרגום הנכון"}</div><h2>{question.reverse?question.target.he:question.target.en}</h2><div className="answers">{question.options.map(o=>{const chosen=feedback===o.en,correct=feedback&&o.en===question.target.en;return <button className={"answer "+(correct?"correct ":(chosen?"wrong ":""))} disabled={!!feedback} onClick={()=>answer(o)} key={o.en}>{question.reverse?o.en:o.he}</button>})}</div>{feedback&&<div className={"feedback "+(feedback==="correct"?"good":"bad")}>{feedback==="correct"?"מצוין! +10 נקודות 🎉":`התשובה הנכונה: ${question.target.he}`}</div>}<div className="actions" style={{marginTop:18}}><button className="btn outline" onClick={()=>setScreen("map")}>🗺️ למפה</button>{feedback&&<button className="btn violet" onClick={newQuestion}>השאלה הבאה ➜</button>}</div></section>}
   {screen==="shop"&&<section className="card"><div className="sectionHead"><div><h2 className="title">🎁 חנות המתנות</h2><div className="sub">קונים פריטים והפריט שנבחר מופיע על הדמות</div></div><button className="btn yellow" onClick={redeem}>🎟️ 200 מטבעות → שובר</button></div><div className="shopgrid">{SHOP.map(item=>{const owned=game.owned.includes(item.id),selected=game.equipped===item.id;return <div className={"item "+(selected?"selected":"")} key={item.id}><div className="itemIcon">{item.icon}</div><b>{item.name}</b><div className="price">{item.type==="pet"?"חיית מחמד":item.type==="reward"?"שובר מאמא":"שדרוג דמות"}</div><button className={"btn "+(selected?"cyan":"pink")} onClick={()=>buy(item)}>{selected?"נבחר ✓":owned?"בחר":"🪙 "+item.cost}</button></div>})}</div><button className="btn outline" style={{marginTop:20}} onClick={()=>setScreen("map")}>חזרה למפה</button></section>}
-  {screen==="stats"&&<section className="card"><h2 className="title">📊 ההתקדמות שלי</h2><div className="stageBox"><b>עולם {game.world} · {game.stage===5?"תחנה אחרונה":`${5-game.stage} תחנות נותרו`}</b><span>{currentStageStats.answered} שאלות · {currentStageAccuracy}% דיוק</span></div><div className="progressCards"><div className="mini"><b>{game.learned.length}</b><span>מילים שנלמדו</span></div><div className="mini"><b>{game.difficult.length}</b><span>מילים לחזרה</span></div><div className="mini"><b>{game.owned.length}</b><span>פריטים</span></div><div className="mini"><b>{accuracy}%</b><span>דיוק</span></div></div>{game.difficult.length>0&&<div style={{marginTop:18,padding:16,borderRadius:17,background:"#f59e0b22"}}><b>מילים שכדאי לתרגל:</b><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>{game.difficult.map(x=><span key={x} style={{background:"#ffffff22",padding:"6px 10px",borderRadius:20,direction:"ltr"}}>{x}</span>)}</div></div>}<p className="sub" style={{marginTop:20}}>ההתקדמות, המטבעות, השוברים והרכישות נשמרים אוטומטית במכשיר הזה.</p><div className="actions"><button className="btn cyan" onClick={()=>setScreen("map")}>חזרה למפה</button><button className="btn" style={{background:"#ef444433"}} onClick={reset}>🔄 איפוס</button></div></section>}
+  {screen==="stats"&&<section className="card"><h2 className="title">📊 ההתקדמות שלי</h2><div className="stageBox"><b>עולם {game.world} · {game.stage===5?"תחנה אחרונה":`${5-game.stage} תחנות נותרו`}</b><span>{currentStageStats.answered} שאלות · {currentStageAccuracy}% דיוק · רצף שיא {currentStageStats.maxStreak||0} · {"⭐".repeat(currentStageStats.stars||0)}</span></div><div className="progressCards"><div className="mini"><b>{game.learned.length}</b><span>מילים שנלמדו</span></div><div className="mini"><b>{game.difficult.length}</b><span>מילים לחזרה</span></div><div className="mini"><b>{game.owned.length}</b><span>פריטים</span></div><div className="mini"><b>{accuracy}%</b><span>דיוק</span></div></div>{game.difficult.length>0&&<div style={{marginTop:18,padding:16,borderRadius:17,background:"#f59e0b22"}}><b>מילים שכדאי לתרגל:</b><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>{game.difficult.map(x=><span key={x} style={{background:"#ffffff22",padding:"6px 10px",borderRadius:20,direction:"ltr"}}>{x}</span>)}</div></div>}<p className="sub" style={{marginTop:20}}>ההתקדמות, המטבעות, השוברים והרכישות נשמרים אוטומטית במכשיר הזה.</p><div className="actions"><button className="btn cyan" onClick={()=>setScreen("map")}>חזרה למפה</button><button className="btn" style={{background:"#ef444433"}} onClick={reset}>🔄 איפוס</button></div></section>}
  </div>
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
