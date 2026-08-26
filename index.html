@@ -13,9 +13,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 button{font:inherit;cursor:pointer;border:0}.wrap{max-width:1150px;margin:auto;padding:18px;position:relative;z-index:1}
 header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,44px);margin:0;font-weight:900}header p{color:#bae6fd;margin:5px 0}
 .btn{border-radius:16px;padding:11px 17px;font-weight:800;color:white;background:#ffffff18;border:1px solid #ffffff25}.btn:hover{filter:brightness(1.15)}.yellow{background:linear-gradient(90deg,#fde047,#fb923c);color:#111827}.pink{background:#db2777}.cyan{background:#06b6d4}.violet{background:#6d28d9}.outline{background:#ffffff0d;border:1px solid #ffffff55}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.stat{background:#ffffff12;border:1px solid #ffffff22;border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px}.stat .icon{font-size:25px}.small{font-size:12px;color:#bae6fd}.big{font-size:21px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:#ffffff12;border:1px solid #ffffff22;border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px}.stat .icon{font-size:25px}.small{font-size:12px;color:#bae6fd}.big{font-size:21px;font-weight:900}
 .card{background:#ffffff12;border:1px solid #ffffff22;border-radius:30px;padding:25px;box-shadow:0 20px 60px #0003}.bar{height:13px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,#f0abfc,#fde047,#67e8f9);transition:width .3s}
-.mapFrame{position:relative;margin-top:20px;padding:25px 10px 30px;border-radius:28px;background:linear-gradient(180deg,#0f3b5c55,#081f3c77);border:1px solid #ffffff22;overflow:hidden}.mapFrame:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#67e8f955,transparent 28%),radial-gradient(circle at 80% 70%,#f0abfc33,transparent 30%);pointer-events:none}.mapRoad{position:absolute;inset:65px 5% 70px;pointer-events:none;z-index:0}.roadSvg{width:100%;height:100%;overflow:visible}.roadGlow{fill:none;stroke:#fef08a;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.12}.roadBase{fill:none;stroke:#f8fafc55;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 20}.roadLine{fill:none;stroke:#fde68a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 15;opacity:.9}.worlds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);gap:70px 8px;padding:20px 5px 10px}.world{position:relative;background:none;color:white;display:flex;align-items:center;flex-direction:column;gap:8px;min-height:105px}.worldOrb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;border:5px solid #475569;background:linear-gradient(145deg,#334155,#172033);position:relative;box-shadow:inset 0 5px 12px #fff2,0 9px 20px #0005;transition:.2s}.world.unlocked .worldOrb{background:linear-gradient(145deg,#22d3ee,#2563eb);border-color:#a5f3fc}.world.current .worldOrb{background:linear-gradient(145deg,#fde047,#f59e0b);border-color:#fff;box-shadow:0 0 0 6px #fde04722,0 0 30px #fde047aa,0 10px 25px #0007;transform:scale(1.08)}.world.unlocked:hover .worldOrb{transform:translateY(-5px) scale(1.04)}.world.locked{cursor:not-allowed;opacity:.55}.worldNumber{position:absolute;right:1px;top:2px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#0f172acc;border:2px solid #ffffff55;font-size:11px;font-weight:900}.world.current .worldNumber{background:#7c2d12}.worldName{font-size:12px;font-weight:900;text-align:center;max-width:105px;line-height:1.2;text-shadow:0 2px 4px #0008}.worldState{font-size:10px;color:#bae6fd}.world.current .worldState{color:#fef08a}.hero{position:absolute;top:-42px;font-size:35px;white-space:nowrap;animation:float 1s infinite alternate ease-in-out;filter:drop-shadow(0 4px 5px #0007)}@keyframes float{to{transform:translate(7px,-5px)}}.mapHint{text-align:center;color:#bae6fd;font-size:13px;margin-top:3px}.mapStart{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0f172acc;border:1px solid #ffffff22;font-weight:900;color:#fff}.mapStart:before{content:"🏕️"}.traveler{position:absolute;z-index:3;left:0;top:0;font-size:32px;pointer-events:none;filter:drop-shadow(0 5px 5px #0008);transition:left 1.2s cubic-bezier(.22,.8,.25,1),top 1.2s cubic-bezier(.22,.8,.25,1);transform:translate(-50%,-65%);animation:travelerBob .65s infinite alternate ease-in-out}@keyframes travelerBob{to{transform:translate(-50%,-72%) rotate(3deg)}}.arrivalBurst{position:absolute;z-index:4;font-size:28px;pointer-events:none;animation:burst .9s ease-out forwards}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-95px) scale(1.35)}}
+.mapFrame{position:relative;margin-top:20px;padding:25px 10px 30px;border-radius:28px;background:linear-gradient(180deg,#0f3b5c55,#081f3c77);border:1px solid #ffffff22;overflow:hidden}.mapFrame:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#67e8f955,transparent 28%),radial-gradient(circle at 80% 70%,#f0abfc33,transparent 30%);pointer-events:none}.mapRoad{position:absolute;inset:65px 5% 70px;pointer-events:none;z-index:0}.roadSvg{width:100%;height:100%;overflow:visible}.roadGlow{fill:none;stroke:#fef08a;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.12}.roadBase{fill:none;stroke:#f8fafc55;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 20}.roadLine{fill:none;stroke:#fde68a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 15;opacity:.9}.worlds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);gap:70px 8px;padding:20px 5px 10px}.world{position:relative;background:none;color:white;display:flex;align-items:center;flex-direction:column;gap:8px;min-height:105px}.worldOrb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;border:5px solid #475569;background:linear-gradient(145deg,#334155,#172033);position:relative;box-shadow:inset 0 5px 12px #fff2,0 9px 20px #0005;transition:.2s}.world.unlocked .worldOrb{background:linear-gradient(145deg,#22d3ee,#2563eb);border-color:#a5f3fc}.world.current .worldOrb{background:linear-gradient(145deg,#fde047,#f59e0b);border-color:#fff;box-shadow:0 0 0 6px #fde04722,0 0 30px #fde047aa,0 10px 25px #0007;transform:scale(1.08)}.world.unlocked:hover .worldOrb{transform:translateY(-5px) scale(1.04)}.world.locked{cursor:not-allowed;opacity:.55}.worldNumber{position:absolute;right:1px;top:2px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#0f172acc;border:2px solid #ffffff55;font-size:11px;font-weight:900}.world.current .worldNumber{background:#7c2d12}.worldName{font-size:12px;font-weight:900;text-align:center;max-width:105px;line-height:1.2;text-shadow:0 2px 4px #0008}.worldState{font-size:10px;color:#bae6fd}.worldRuns{font-size:10px;color:#fff7ae;background:#0f172caa;padding:3px 7px;border-radius:999px}.world.current .worldState{color:#fef08a}.hero{position:absolute;top:-42px;font-size:35px;white-space:nowrap;animation:float 1s infinite alternate ease-in-out;filter:drop-shadow(0 4px 5px #0007)}@keyframes float{to{transform:translate(7px,-5px)}}.mapHint{text-align:center;color:#bae6fd;font-size:13px;margin-top:3px}.mapStart{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0f172acc;border:1px solid #ffffff22;font-weight:900;color:#fff}.mapStart:before{content:"🏕️"}.traveler{position:absolute;z-index:3;left:0;top:0;font-size:32px;pointer-events:none;filter:drop-shadow(0 5px 5px #0008);transition:left 1.2s cubic-bezier(.22,.8,.25,1),top 1.2s cubic-bezier(.22,.8,.25,1);transform:translate(-50%,-65%);animation:travelerBob .65s infinite alternate ease-in-out}@keyframes travelerBob{to{transform:translate(-50%,-72%) rotate(3deg)}}.arrivalBurst{position:absolute;z-index:4;font-size:28px;pointer-events:none;animation:burst .9s ease-out forwards}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-95px) scale(1.35)}}
 .actions{text-align:center;margin-top:8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.title{font-size:28px;font-weight:900;margin:0 0 5px}.sub{color:#bae6fd}
 .stageBox{margin:14px auto 0;max-width:700px;background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;padding:12px;text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.stageBox span{color:#bae6fd}.quiz{max-width:720px;margin:auto;background:white;color:#172033;border-radius:30px;padding:35px}
 .quizProgress{margin:0 auto 18px;padding:13px 15px;border-radius:18px;background:linear-gradient(135deg,#e0f2fe,#ede9fe);border:2px solid #c4b5fd;color:#312e81}.quizProgressTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900}.quizProgressTrack{height:13px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:10px 0 7px}.quizProgressTrack>div{height:100%;background:linear-gradient(90deg,#22c55e,#fde047,#f97316);transition:width .3s}.quizGems{font-size:21px;letter-spacing:3px}.quizRemaining{font-size:13px;color:#475569}.quizRemaining strong{color:#6d28d9}.quizGoalDone{color:#047857;font-weight:900}
@@ -62,16 +62,17 @@ const KEY="lexis-quest-worlds-stable-map";
 function readSave(){try{return window.localStorage.getItem(KEY)||"{}"}catch(e){return "{}"}}
 function writeSave(value){try{window.localStorage.setItem(KEY,value)}catch(e){}}
 function clearSave(){try{window.localStorage.removeItem(KEY)}catch(e){}}
-const DEFAULT={world:1,stage:1,xp:0,coins:80,vouchers:0,learned:[],difficult:[],answered:0,correct:0,owned:[],equipped:null,worldStats:{},achievements:[],stageStats:{}};
+const DEFAULT={world:1,stage:1,xp:0,coins:80,learned:[],difficult:[],answered:0,correct:0,owned:[],equipped:null,worldStats:{},worldCompletions:{},achievements:[],stageStats:{}};
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 function App(){
  const [game,setGame]=useState(()=>{try{return {...DEFAULT,...JSON.parse(readSave())}}catch{return DEFAULT}});
  const [screen,setScreen]=useState("map"),[question,setQuestion]=useState(null),[feedback,setFeedback]=useState(null),[toast,setToast]=useState("");
  const [worldComplete,setWorldComplete]=useState(null);
+ const [activeWorld,setActiveWorld]=useState(activeWorld);
  const [sound,setSound]=useState(true),[music,setMusic]=useState(false),audio=useRef(null),timer=useRef(null),step=useRef(0);
  useEffect(()=>writeSave(JSON.stringify(game)),[game]);
  useEffect(()=>()=>timer.current&&clearInterval(timer.current),[]);
- useEffect(()=>{if(music)restartMusicTimer()},[game.stage,game.world]);
+ useEffect(()=>{if(music)restartMusicTimer()},[game.stage,activeWorld]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(""),2200);return()=>clearTimeout(t)}},[toast]);
  useEffect(()=>{
    if(!worldComplete)return;
@@ -79,12 +80,12 @@ function App(){
    return()=>clearTimeout(t);
  },[worldComplete]);
  const accuracy=game.answered?Math.round(game.correct/game.answered*100):0;
- const [travelerWorld,setTravelerWorld]=useState(game.world);
+ const [travelerWorld,setTravelerWorld]=useState(activeWorld);
  const [arrival,setArrival]=useState(false);
- useEffect(()=>{if(game.world!==travelerWorld){setArrival(true);const t=setTimeout(()=>{setTravelerWorld(game.world);setArrival(false)},900);return()=>clearTimeout(t)}},[game.world,travelerWorld]);
+ useEffect(()=>{if(activeWorld!==travelerWorld){setArrival(true);const t=setTimeout(()=>{setTravelerWorld(activeWorld);setArrival(false)},900);return()=>clearTimeout(t)}},[activeWorld,travelerWorld]);
  const progress=Math.min(100,(game.xp%500)/5);
  const equipped=SHOP.find(x=>x.id===game.equipped);
- const currentStageKey=game.world+"-"+game.stage; const currentStageStats=game.stageStats?.[currentStageKey]||{answered:0,correct:0,passed:false,streak:0,maxStreak:0,streakBonuses:[]}; const currentStageAccuracy=currentStageStats.answered?Math.round(currentStageStats.correct/currentStageStats.answered*100):0;
+ const currentStageKey=activeWorld+"-"+game.stage; const currentStageStats=game.stageStats?.[currentStageKey]||{answered:0,correct:0,passed:false,streak:0,maxStreak:0,streakBonuses:[]}; const currentStageAccuracy=currentStageStats.answered?Math.round(currentStageStats.correct/currentStageStats.answered*100):0;
  function ctx(){if(!audio.current)audio.current=new (window.AudioContext||window.webkitAudioContext)();if(audio.current.state==="suspended")audio.current.resume();return audio.current}
  function beep(freq,d=.15){if(!sound)return;const c=ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.09,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}
  function musicNote(){
@@ -106,7 +107,7 @@ function App(){
    const theme=themes[game.stage]||themes[1];
    const bass=bassThemes[game.stage]||bassThemes[1];
    const n=step.current++;
-   const worldLift=Math.min(12,Math.floor((game.world-1)/4))*1.05946;
+   const worldLift=Math.min(12,Math.floor((activeWorld-1)/4))*1.05946;
    const note=theme[n%theme.length]*worldLift;
    const bassNote=bass[Math.floor(n/4)%bass.length]*worldLift;
 
@@ -145,13 +146,23 @@ function toggleMusic(){
      setToast("מוזיקת רקע הופעלה 🎵");
    }
 }
+ function chooseWorld(worldId){
+   if(worldId>game.world)return;
+   if(worldId!==activeWorld){
+     const cleaned={...game.stageStats};
+     for(let stage=1;stage<=5;stage++) delete cleaned[worldId+"-"+stage];
+     setGame(g=>({...g,stage:1,stageStats:cleaned}));
+     setActiveWorld(worldId);setQuestion(null);setFeedback(null);setScreen("map");
+     setToast(worldId<game.world?"🔁 העולם נבחר. לחצו על המשך במסע":"🧭 חוזרים למסע הראשי");
+   }else newQuestion();
+ }
  function newQuestion(){
-   let pool=WORDS.filter(w=>w.world<=game.world);
+   let pool=WORDS.filter(w=>w.world<=activeWorld);
    if(game.stage===3){
      const difficultPool=pool.filter(w=>game.difficult.includes(w.en));
      if(difficultPool.length) pool=difficultPool;
    }
-   if(!pool.length) pool=WORDS.filter(w=>w.world<=game.world);
+   if(!pool.length) pool=WORDS.filter(w=>w.world<=activeWorld);
    const target=pool[Math.floor(Math.random()*pool.length)];
    let distractors=shuffle(pool.filter(w=>w.en!==target.en)).slice(0,3);
    if(distractors.length<3){
@@ -167,7 +178,9 @@ function answer(o){
    const ok=o.en===question.target.en;
    setFeedback(ok?"correct":o.en);
    beep(ok?660:180,.3);
-   const currentWorld=game.world,currentStage=game.stage;
+   const currentWorld=activeWorld,currentStage=game.stage;
+   const completionCount=game.worldCompletions?.[currentWorld]||0;
+   const rewardsAvailable=completionCount<3;
    const key=currentWorld+"-"+currentStage;
    const oldStats=game.stageStats?.[key]||{answered:0,correct:0,passed:false,bonus:false,streak:0,maxStreak:0,streakBonuses:[]};
    const answered=oldStats.answered+1,correct=oldStats.correct+(ok?1:0);
@@ -186,37 +199,40 @@ function answer(o){
    setGame(g=>{
      const learned=ok&&!g.learned.includes(question.target.en)?[...g.learned,question.target.en]:g.learned;
      const difficult=!ok&&!g.difficult.includes(question.target.en)?[...g.difficult,question.target.en]:ok?g.difficult.filter(x=>x!==question.target.en):g.difficult;
-     const xp=g.xp+(ok?10:2);
-     const worldBonus=earnedBonus&&currentStage===5?25:0;
-     const newCoins=g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0)+streakReward+worldBonus;
+     const xp=g.xp+(rewardsAvailable?(ok?10:2):0);
+     const worldBonus=rewardsAvailable&&earnedBonus&&currentStage===5?25:0;
+     const newCoins=rewardsAvailable?g.coins+Math.floor(xp/100)-Math.floor(g.xp/100)+(earnedBonus?5:0)+streakReward+worldBonus:g.coins;
      const stageStats={...g.stageStats,[key]:{answered,correct,passed,bonus:oldStats.bonus||earnedBonus,streak,maxStreak,stars,streakBonuses:reachedMilestone?[...oldStreakBonuses,reachedMilestone]:oldStreakBonuses}};
-     let nextStage=g.stage;
-     let nextWorld=g.world;
+     let nextStage=g.stage; let nextWorld=g.world;
+     let worldCompletions=g.worldCompletions||{}; let finalStageStats=stageStats;
      if(passed&&currentStage<5) nextStage=currentStage+1;
-     else if(passed&&currentStage===5){nextStage=1;nextWorld=Math.min(14,currentWorld+1);}
-     return {...g,xp,coins:newCoins,answered:g.answered+1,correct:g.correct+(ok?1:0),learned,difficult,stageStats,stage:nextStage,world:nextWorld};
+     else if(passed&&currentStage===5){
+       nextStage=1; worldCompletions={...worldCompletions,[currentWorld]:(worldCompletions[currentWorld]||0)+1};
+       if(currentWorld===g.world&&g.world<14) nextWorld=g.world+1;
+       finalStageStats={...stageStats}; for(let stage=1;stage<=5;stage++) delete finalStageStats[currentWorld+"-"+stage];
+     }
+     return {...g,xp,coins:newCoins,answered:g.answered+1,correct:g.correct+(ok?1:0),learned,difficult,stageStats:finalStageStats,stage:nextStage,world:nextWorld,worldCompletions};
    });
    if(earnedBonus&&currentStage===5){
-     const nextWorld=Math.min(14,currentWorld+1);
+     const isNewWorld=currentWorld===game.world&&currentWorld<14; const nextWorld=isNewWorld?currentWorld+1:currentWorld; if(isNewWorld)setActiveWorld(nextWorld);
      setWorldComplete({
        world:currentWorld,
        worldName:WORLDS[currentWorld-1]?.name||`עולם ${currentWorld}`,
        nextWorld,
-       nextName:currentWorld<14?(WORLDS[nextWorld-1]?.name||`עולם ${nextWorld}`):null,
+       nextName:isNewWorld?(WORLDS[nextWorld-1]?.name||`עולם ${nextWorld}`):null,replay:!isNewWorld,completionNumber:completionCount+1,rewardsAvailable,
        accuracy,
        streak:maxStreak,
        correct,
        answered,
        stars,
-       bonus:25
+       bonus:rewardsAvailable?25:0
      });
      beep(784,.18);setTimeout(()=>beep(988,.18),180);setTimeout(()=>beep(1175,.35),360);
-   }else if(earnedBonus)setToast(`🏆 כל הכבוד! השלב הושלם עם ${accuracy}% דיוק או רצף של ${streak}! ${"⭐".repeat(stars)} +5 מטבעות 🪙`);
-   else if(reachedMilestone)setToast(`🔥 רצף של ${reachedMilestone} תשובות נכונות! +${streakReward} מטבעות 🪙`);
+   }else if(earnedBonus)setToast(rewardsAvailable?`🏆 כל הכבוד! השלב הושלם עם ${accuracy}% דיוק או רצף של ${streak}! ${"⭐".repeat(stars)} +5 מטבעות 🪙`:`🏆 השלב הושלם! זהו סבב תרגול ללא נקודות`);
+   else if(reachedMilestone)setToast(rewardsAvailable?`🔥 רצף של ${reachedMilestone} תשובות נכונות! +${streakReward} מטבעות 🪙`:`🔥 רצף של ${reachedMilestone} תשובות נכונות!`);
    else if(passed)setToast(`🎉 כל הכבוד! השלב ${currentStage} הושלם!`);
  }
 function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:item.id}));setToast(`${item.name} נבחר!`);return}if(game.coins<item.cost){setToast("אין עדיין מספיק מטבעות 🪙");return}setGame(g=>({...g,coins:g.coins-item.cost,owned:[...g.owned,item.id],equipped:item.id}));beep(780,.3);setToast(`קנית ${item.name}! 🎁`)}
- function redeem(){if(game.coins<200){setToast("צריך 200 מטבעות לשובר");return}setGame(g=>({...g,coins:g.coins-200,vouchers:g.vouchers+1}));setToast("נוצר שובר חדש! 🎟️")}
  function reset(){if(confirm("לאפס את כל ההתקדמות?")){setGame(DEFAULT);clearSave();setScreen("map")}}
  const Nav=()=> <div className="actions"><button className="btn yellow" onClick={newQuestion}>🚶 המשך במסע</button><button className="btn pink" onClick={()=>setScreen("shop")}>🎁 חנות המתנות</button><button className="btn outline" onClick={()=>setScreen("stats")}>📊 ההתקדמות שלי</button></div>;
  return <div className="wrap">
@@ -231,15 +247,14 @@ function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:i
       <div><b>{worldComplete.streak}</b><span>רצף שיא</span></div>
       <div><b>{worldComplete.correct}/{worldComplete.answered}</b><span>תשובות נכונות</span></div>
     </div>
-    <div className="worldBonus">🪙 קיבלת 25 מטבעות בונוס!</div>
-    {worldComplete.nextName?<div className="nextWorld">🔓 נפתח עולם חדש: {worldComplete.nextName}</div>:<div className="nextWorld">🌟 השלמת את כל העולמות!</div>}
+    {worldComplete.rewardsAvailable?<div className="worldBonus">🪙 קיבלת 25 מטבעות בונוס!</div>:<div className="worldBonus">🔁 סבב תרגול הושלם ללא נקודות נוספות</div>}
+    {worldComplete.nextName?<div className="nextWorld">🔓 נפתח עולם חדש: {worldComplete.nextName}</div>:worldComplete.replay?<div className="nextWorld">✅ השלמה מספר {worldComplete.completionNumber} בעולם הזה</div>:<div className="nextWorld">🌟 השלמת את כל העולמות!</div>}
   </div></div>}
   <header><div><h1>Lexis Quest Worlds</h1><p>מסע הרפתקאות באנגלית 🌟</p></div><div style={{display:"flex",gap:8}}><button className="btn" onClick={toggleMusic}>{music?"🎵 מוזיקה פועלת":"🎵 הפעל מוזיקה"}</button><button className="btn" onClick={()=>setSound(!sound)}>{sound?"🔊":"🔇"}</button></div></header>
   <div className="stats">
    <div className="stat"><span className="icon">🗺️</span><div><div className="small">עולם</div><div className="big">{game.world}/14</div></div></div>
    <div className="stat"><span className="icon">⭐</span><div><div className="small">נקודות</div><div className="big">{game.xp}</div></div></div>
    <div className="stat"><span className="icon">🪙</span><div><div className="small">מטבעות</div><div className="big">{game.coins}</div></div></div>
-   <div className="stat"><span className="icon">🎟️</span><div><div className="small">שוברים</div><div className="big">{game.vouchers}</div></div></div>
    <div className="stat"><span className="icon">🏆</span><div><div className="small">דיוק</div><div className="big">{accuracy}%</div></div></div>
   </div>
   {screen==="map"&&<section className="card"><div style={{display:"flex",justifyContent:"space-between"}}><div><h2 className="title">המפה הקסומה</h2><div className="sub">אוספים אבני ידע ומתקדמים אל שומר העולם</div></div><b>{Math.round(progress)}%</b></div><div className="bar"><div style={{width:progress+"%"}}/></div>
@@ -255,16 +270,16 @@ function buy(item){if(game.owned.includes(item.id)){setGame(g=>({...g,equipped:i
        {(()=>{const cols=7;const row=Math.floor((travelerWorld-1)/cols);const col=(travelerWorld-1)%cols;const x=((col+.5)/cols)*100;const y=18+row*26;return <div className="traveler" style={{left:x+"%",top:y+"%"}}>{equipped?.type==="skin"?equipped.icon:"🧙‍♂️"}{equipped?.type==="pet"&&<span>{equipped.icon}</span>}</div>})()}
        {arrival&&<div className="arrivalBurst" style={{left:((travelerWorld-1)%7+.5)/7*100+"%",top:(18+Math.floor((travelerWorld-1)/7)*26)+"%"}}>✨🎉✨</div>}
      </div>
-     <div className="worlds">{WORLDS.map(w=>{const unlocked=w.id<=game.world,current=w.id===game.world;return <button className={"world "+(unlocked?"unlocked ":"locked ")+(current?"current":"")} disabled={!unlocked} key={w.id} onClick={()=>current&&newQuestion()}>
+     <div className="worlds">{WORLDS.map(w=>{const unlocked=w.id<=game.world,current=w.id===activeWorld,completions=game.worldCompletions?.[w.id]||0;return <button className={"world "+(unlocked?"unlocked ":"locked ")+(current?"current":"")} disabled={!unlocked} key={w.id} onClick={()=>chooseWorld(w.id)}>
        {current&&<div className="hero">{equipped?.type==="skin"?equipped.icon:"🧙‍♂️"}{equipped?.type==="pet"&&equipped.icon}</div>}
        <div className="worldOrb">{unlocked?w.icon:"🔒"}<span className="worldNumber">{w.id}</span></div>
        <span className="worldName">{w.name}</span>
-       <span className="worldState">{current?"📍 אתה כאן":unlocked?"✓ פתוח":"🔒 נעול"}</span>
+       <span className="worldState">{current?"📍 אתה כאן":unlocked?"✓ פתוח":"🔒 נעול"}</span>{unlocked&&completions>0&&<span className="worldRuns">הושלם {completions} פעמים</span>}
      </button>})}</div>
    </div><Nav/></section>}
-  {screen==="quiz"&&question&&<section className="quiz"><div className="quizProgress"><div className="quizProgressTop"><span>🧭 ההתקדמות בתחנה</span><span className="quizGems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} 🐉</span></div><div className="quizProgressTrack"><div style={{width:Math.min(100,currentStageStats.answered/15*100)+"%"}}/></div><div className={currentStageStats.answered>=15?"quizGoalDone":"quizRemaining"}>{currentStageStats.answered<15?<>עוד <strong>{15-currentStageStats.answered}</strong> שאלות עד בדיקת הדיוק · דיוק: {currentStageAccuracy}% · רצף: {currentStageStats.streak||0}/10</>:<>✓ הושלם מינימום השאלות · דיוק: {currentStageAccuracy}% · צריך 70% או רצף של 10 כדי להתקדם</>}</div></div><div className="label">{question.reverse?"בחרו את המילה באנגלית":"בחרו את התרגום הנכון"}</div><h2>{question.reverse?question.target.he:question.target.en}</h2><div className="answers">{question.options.map(o=>{const chosen=feedback===o.en,correct=feedback&&o.en===question.target.en;return <button className={"answer "+(correct?"correct ":(chosen?"wrong ":""))} disabled={!!feedback} onClick={()=>answer(o)} key={o.en}>{question.reverse?o.en:o.he}</button>})}</div>{feedback&&<div className={"feedback "+(feedback==="correct"?"good":"bad")}>{feedback==="correct"?"מצוין! +10 נקודות 🎉":`התשובה הנכונה: ${question.target.he}`}</div>}<div className="actions" style={{marginTop:18}}><button className="btn outline" onClick={()=>setScreen("map")}>🗺️ למפה</button>{feedback&&<button className="btn violet" onClick={newQuestion}>השאלה הבאה ➜</button>}</div></section>}
-  {screen==="shop"&&<section className="card"><div className="sectionHead"><div><h2 className="title">🎁 חנות המתנות</h2><div className="sub">קונים פריטים והפריט שנבחר מופיע על הדמות</div></div><button className="btn yellow" onClick={redeem}>🎟️ 200 מטבעות → שובר</button></div><div className="shopgrid">{SHOP.map(item=>{const owned=game.owned.includes(item.id),selected=game.equipped===item.id;return <div className={"item "+(selected?"selected":"")} key={item.id}><div className="itemIcon">{item.icon}</div><b>{item.name}</b><div className="price">{item.type==="pet"?"חיית מחמד":item.type==="reward"?"שובר מאמא":"שדרוג דמות"}</div><button className={"btn "+(selected?"cyan":"pink")} onClick={()=>buy(item)}>{selected?"נבחר ✓":owned?"בחר":"🪙 "+item.cost}</button></div>})}</div><button className="btn outline" style={{marginTop:20}} onClick={()=>setScreen("map")}>חזרה למפה</button></section>}
-  {screen==="stats"&&<section className="card"><h2 className="title">📊 ההתקדמות שלי</h2><div className="stageBox"><b>עולם {game.world} · {game.stage===5?"תחנה אחרונה":`${5-game.stage} תחנות נותרו`}</b><span>{currentStageStats.answered} שאלות · {currentStageAccuracy}% דיוק · רצף שיא {currentStageStats.maxStreak||0} · {"⭐".repeat(currentStageStats.stars||0)}</span></div><div className="progressCards"><div className="mini"><b>{game.learned.length}</b><span>מילים שנלמדו</span></div><div className="mini"><b>{game.difficult.length}</b><span>מילים לחזרה</span></div><div className="mini"><b>{game.owned.length}</b><span>פריטים</span></div><div className="mini"><b>{accuracy}%</b><span>דיוק</span></div></div>{game.difficult.length>0&&<div style={{marginTop:18,padding:16,borderRadius:17,background:"#f59e0b22"}}><b>מילים שכדאי לתרגל:</b><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>{game.difficult.map(x=><span key={x} style={{background:"#ffffff22",padding:"6px 10px",borderRadius:20,direction:"ltr"}}>{x}</span>)}</div></div>}<p className="sub" style={{marginTop:20}}>ההתקדמות, המטבעות, השוברים והרכישות נשמרים אוטומטית במכשיר הזה.</p><div className="actions"><button className="btn cyan" onClick={()=>setScreen("map")}>חזרה למפה</button><button className="btn" style={{background:"#ef444433"}} onClick={reset}>🔄 איפוס</button></div></section>}
+  {screen==="quiz"&&question&&<section className="quiz"><div className="quizProgress"><div className="quizProgressTop"><span>🧭 ההתקדמות בתחנה</span><span className="quizGems">{[1,2,3,4,5].map(n=><span key={n}>{n<game.stage?"💎":n===game.stage?"🔷":"◇"}</span>)} 🐉</span></div><div className="quizProgressTrack"><div style={{width:Math.min(100,currentStageStats.answered/15*100)+"%"}}/></div><div className={currentStageStats.answered>=15?"quizGoalDone":"quizRemaining"}>{currentStageStats.answered<15?<>עוד <strong>{15-currentStageStats.answered}</strong> שאלות עד בדיקת הדיוק · דיוק: {currentStageAccuracy}% · רצף: {currentStageStats.streak||0}/10</>:<>✓ הושלם מינימום השאלות · דיוק: {currentStageAccuracy}% · צריך 70% או רצף של 10 כדי להתקדם</>}</div></div><div className="label">{question.reverse?"בחרו את המילה באנגלית":"בחרו את התרגום הנכון"}</div><h2>{question.reverse?question.target.he:question.target.en}</h2><div className="answers">{question.options.map(o=>{const chosen=feedback===o.en,correct=feedback&&o.en===question.target.en;return <button className={"answer "+(correct?"correct ":(chosen?"wrong ":""))} disabled={!!feedback} onClick={()=>answer(o)} key={o.en}>{question.reverse?o.en:o.he}</button>})}</div>{feedback&&<div className={"feedback "+(feedback==="correct"?"good":"bad")}>{feedback==="correct"?((game.worldCompletions?.[activeWorld]||0)<3?"מצוין! +10 נקודות 🎉":"מצוין! תשובה נכונה 🎉"):`התשובה הנכונה: ${question.target.he}`}</div>}<div className="actions" style={{marginTop:18}}><button className="btn outline" onClick={()=>setScreen("map")}>🗺️ למפה</button>{feedback&&<button className="btn violet" onClick={newQuestion}>השאלה הבאה ➜</button>}</div></section>}
+  {screen==="shop"&&<section className="card"><div className="sectionHead"><div><h2 className="title">🎁 חנות המתנות</h2><div className="sub">קונים פריטים והפריט שנבחר מופיע על הדמות</div></div></div><div className="shopgrid">{SHOP.map(item=>{const owned=game.owned.includes(item.id),selected=game.equipped===item.id;return <div className={"item "+(selected?"selected":"")} key={item.id}><div className="itemIcon">{item.icon}</div><b>{item.name}</b><div className="price">{item.type==="pet"?"חיית מחמד":item.type==="reward"?"שובר מאמא":"שדרוג דמות"}</div><button className={"btn "+(selected?"cyan":"pink")} onClick={()=>buy(item)}>{selected?"נבחר ✓":owned?"בחר":"🪙 "+item.cost}</button></div>})}</div><button className="btn outline" style={{marginTop:20}} onClick={()=>setScreen("map")}>חזרה למפה</button></section>}
+  {screen==="stats"&&<section className="card"><h2 className="title">📊 ההתקדמות שלי</h2><div className="stageBox"><b>עולם {game.world} · {game.stage===5?"תחנה אחרונה":`${5-game.stage} תחנות נותרו`}</b><span>{currentStageStats.answered} שאלות · {currentStageAccuracy}% דיוק · רצף שיא {currentStageStats.maxStreak||0} · {"⭐".repeat(currentStageStats.stars||0)}</span></div><div className="progressCards"><div className="mini"><b>{game.learned.length}</b><span>מילים שנלמדו</span></div><div className="mini"><b>{game.difficult.length}</b><span>מילים לחזרה</span></div><div className="mini"><b>{game.owned.length}</b><span>פריטים</span></div><div className="mini"><b>{accuracy}%</b><span>דיוק</span></div></div>{game.difficult.length>0&&<div style={{marginTop:18,padding:16,borderRadius:17,background:"#f59e0b22"}}><b>מילים שכדאי לתרגל:</b><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>{game.difficult.map(x=><span key={x} style={{background:"#ffffff22",padding:"6px 10px",borderRadius:20,direction:"ltr"}}>{x}</span>)}</div></div>}<p className="sub" style={{marginTop:20}}>ההתקדמות, המטבעות והרכישות נשמרים אוטומטית במכשיר הזה.</p><div className="actions"><button className="btn cyan" onClick={()=>setScreen("map")}>חזרה למפה</button><button className="btn" style={{background:"#ef444433"}} onClick={reset}>🔄 איפוס</button></div></section>}
  </div>
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
